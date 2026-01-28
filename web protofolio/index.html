@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perkenalan Diri - Siswa SMK Letris 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(20, 10, 40, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(138, 43, 226, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #8a2be2;
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(138, 43, 226, 0.8);
+        }
+
+        /* Placeholder Styles */
+        .image-placeholder {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px dashed #8a2be2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            cursor: pointer;
+            background: rgba(138, 43, 226, 0.1);
+            transition: all 0.3s ease;
+            margin: 0 auto 25px;
+        }
+
+        .image-placeholder:hover {
+            border-color: #da70d6;
+            background: rgba(138, 43, 226, 0.2);
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.4);
+        }
+
+        .hobby-placeholder {
+            width: 100%;
+            height: 220px;
+            border: 3px dashed #8a2be2;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            cursor: pointer;
+            background: rgba(138, 43, 226, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .hobby-placeholder:hover {
+            border-color: #da70d6;
+            background: rgba(138, 43, 226, 0.2);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-hint {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+        }
+
+        .subtitle {
+            color: #b19cd9;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            color: #888;
+            font-style: italic;
+            font-size: 0.95em;
+        }
+
+        /* Bio Section */
+        .bio-section {
+            background: rgba(138, 43, 226, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 4px solid #8a2be2;
+        }
+
+        .bio-section h2 {
+            color: #da70d6;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .bio-section p {
+            line-height: 1.8;
+            color: #d0d0d0;
+            margin-bottom: 15px;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: rgba(138, 43, 226, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(138, 43, 226, 0.15);
+            border-color: #8a2be2;
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            color: #8a2be2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .info-card p {
+            color: #b0b0b0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* Hobbies Section */
+        .hobbies-section {
+            margin-bottom: 30px;
+        }
+
+        .hobbies-section h2 {
+            color: #da70d6;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            text-align: center;
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .hobby-card {
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            border-color: #8a2be2;
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .hobby-img {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #2a0050 0%, #0a0a0a 100%);
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: #8a2be2;
+        }
+
+        .hobby-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .hobby-info {
+            padding: 20px;
+        }
+
+        .hobby-info h3 {
+            color: #8a2be2;
+            margin-bottom: 10px;
+        }
+
+        .hobby-info p {
+            color: #b0b0b0;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        /* Read More Section */
+        .readmore-section {
+            background: rgba(138, 43, 226, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .readmore-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            padding: 10px 0;
+        }
+
+        .readmore-header h2 {
+            color: #da70d6;
+            font-size: 1.2em;
+        }
+
+        .toggle-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #8a2be2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8a2be2;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .readmore-header:hover .toggle-btn {
+            background: #8a2be2;
+            color: #fff;
+        }
+
+        .readmore-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .readmore-content.show {
+            max-height: 500px;
+        }
+
+        .readmore-content p {
+            color: #d0d0d0;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(138, 43, 226, 0.2);
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-img {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div id="profileContainer">
+                <div class="image-placeholder" onclick="document.getElementById('profileInput').click()">
+                    📸
+                </div>
+                <div class="upload-hint">Klik untuk upload foto profil</div>
+            </div>
+            <input type="file" id="profileInput" class="file-input" accept="image/*">
+            <h1>Halo,Nama saya Muhammad zefhy januari! 👋</h1>
+            <p class="subtitle">Siswa SMK Letris 2 Indonesia Pamulang</p>
+            <p class="subtitle">Jurusan X PPLG 1</p>
+            <p class="tagline">"Belajar, main game,jokes bapak bapak buat saya bahagia wwkkwkw"</p>
+        </div>
+
+        <!-- Bio Section -->
+        <div class="bio-section">
+            <h2>Tentang Saya</h2>
+            <p>
+                Saya adalah seorang siswa yang antusias dan bersemangat dalam menjalani perjalanan pendidikan kadang
+                juga suka capek sih kwkwkwk di SMK
+                Letris 2 Indonesia Pamulang. Dengan fokus pada Pengembangan Perangkat Lunak dan Gim (PPLG)
+
+            </p>
+            <p>
+                Saya percaya bahwa pendidikan adalah investasi terbaik untuk masa depan. Melalui dedikasi, kerja kera,
+                dan semangat yang tinggi, saya siap menghadapi tantangan dan meraih impian saya.
+            </p>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🎓 Sekolah</h3>
+                <p>SMK Letris 2 Indonesia Pamulang</p>
+            </div>
+            <div class="info-card">
+                <h3>📚 Jurusan</h3>
+                <p>X PPLG 1 (Pengembangan Perangkat Lunak dan Gim)</p>
+            </div>
+            <div class="info-card">
+                <h3>💻 Minat</h3>
+                <p>Pemrograman, Game Development, Web Development</p>
+            </div>
+        </div>
+
+        <!-- Hobbies Section -->
+        <div class="hobbies-section">
+            <h2>Hobi Saya 🎮</h2>
+            <div class="hobbies-grid">
+                <!-- Badminton -->
+                <div class="hobby-card">
+                    <div id="badmintonContainer">
+                        <div class="hobby-placeholder" onclick="document.getElementById('badmintonInput').click()">
+                            🏸
+                        </div>
+                        <input type="file" id="badmintonInput" class="file-input" accept="image/*">
+                    </div>
+                    <div class="hobby-info">
+                        <h3>🏸 Badminton</h3>
+                        <p>
+                            Badminton adalah olahraga favorit saya. Saya menyukai tantangan fisik dan strategi dalam
+                            setiap pertandingan. Olahraga ini membantu saya tetap fit dan mengajarkan pentingnya kerja
+                            sama tim.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Basketball -->
+                <div class="hobby-card">
+                    <div id="basketballContainer">
+                        <div class="hobby-placeholder" onclick="document.getElementById('basketballInput').click()">
+                            🏀
+                        </div>
+                        <input type="file" id="basketballInput" class="file-input" accept="image/*">
+                    </div>
+                    <div class="hobby-info">
+                        <h3>🏀 Basketball</h3>
+                        <p>
+                            Basketball adalah passion saya yang lain. Saya gemar bermain di lapangan dan merasakan
+                            semangat kompetisi. Olahraga ini mengajarkan saya tentang ketekunan dan kepemimpinan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Read More Section -->
+        <div class="readmore-section">
+            <div class="readmore-header" onclick="toggleReadMore()">
+                <h2>📖 Baca Selengkapnya</h2>
+                <div class="toggle-btn" id="toggleBtn">+</div>
+            </div>
+            <div class="readmore-content" id="readmoreContent">
+                <p>
+                    Selama saya bersekolah di SMK Letris 2 Indonesia Pamulang, saya telah mengembangkan berbagai
+                    keterampilan teknis dan soft skills. Pengalaman belajar di jurusan PPLG telah membuka wawasan saya
+                    tentang dunia teknologi yang luas.
+                </p>
+                <p>
+                    Saya aktif mengikuti berbagai kegiatan ekstrakurikuler. Hal
+                    ini tidak hanya meningkatkan kemampuan akademis saya, tetapi juga membangun karakter dan kepribadian
+                    yang kuat.
+                </p>
+                <p>
+                    Visi saya adalah menjadi profesional yang kompeten di bidang teknologi dan terus berinovasi. Saya
+                    yakin dengan dedikasi dan kerja keras, saya dapat mencapai semua tujuan yang telah saya tetapkan.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 - Siswa SMK Letris 2 Indonesia Pamulang | Jurusan X PPLG 1</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleReadMore() {
+            const content = document.getElementById('readmoreContent');
+            const btn = document.getElementById('toggleBtn');
+
+            content.classList.toggle('show');
+            btn.textContent = content.classList.contains('show') ? '−' : '+';
+        }
+
+        // Handle file uploads
+        document.getElementById('profileInput').addEventListener('change', function (e) {
+            handleImageUpload(e, 'profileContainer', 'profile');
+        });
+
+        document.getElementById('badmintonInput').addEventListener('change', function (e) {
+            handleImageUpload(e, 'badmintonContainer', 'badminton');
+        });
+
+        document.getElementById('basketballInput').addEventListener('change', function (e) {
+            handleImageUpload(e, 'basketballContainer', 'basketball');
+        });
+
+        function handleImageUpload(event, containerId, imageName) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const container = document.getElementById(containerId);
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = imageName;
+                    img.style.width = '100%';
+                    img.style.height = 'auto';
+                    img.style.borderRadius = containerId === 'profileContainer' ? '50%' : '0';
+
+                    // Clear container and add image
+                    container.innerHTML = '';
+                    container.appendChild(img);
+
+                    // Save to localStorage for persistence
+                    localStorage.setItem(imageName + '_image', e.target.result);
+
+                    console.log('Foto ' + imageName + ' berhasil diupload!');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Load images from localStorage on page load
+        window.addEventListener('load', function () {
+            loadImageFromStorage('profileInput', 'profileContainer', 'profile');
+            loadImageFromStorage('badmintonInput', 'badmintonContainer', 'badminton');
+            loadImageFromStorage('basketballInput', 'basketballContainer', 'basketball');
+        });
+
+        function loadImageFromStorage(inputId, containerId, imageName) {
+            const savedImage = localStorage.getItem(imageName + '_image');
+            if (savedImage) {
+                const container = document.getElementById(containerId);
+                const img = document.createElement('img');
+                img.src = savedImage;
+                img.alt = imageName;
+                img.style.width = '100%';
+                img.style.height = 'auto';
+                img.style.borderRadius = containerId === 'profileContainer' ? '50%' : '0';
+
+                container.innerHTML = '';
+                container.appendChild(img);
+            }
+        }
+    </script>
+</body>
+
+</html>
